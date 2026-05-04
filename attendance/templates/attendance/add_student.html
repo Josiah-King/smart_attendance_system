@@ -1,0 +1,181 @@
+{% extends 'attendance/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow-lg form-card">
+
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-person-plus"></i> Register New Student
+            </h4>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Student ID</label>
+                        {{ form.student_id }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Full Name</label>
+                        {{ form.name }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Email Address</label>
+                        {{ form.email }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Programme</label>
+                        {{ form.programme }}
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <!-- Camera Section -->
+                <h5 class="mb-3">
+                    <i class="bi bi-camera"></i> Capture Student Face
+                </h5>
+
+                <div class="camera-section">
+
+                    <div class="mb-3">
+
+                        <button 
+                            type="button" 
+                            class="btn btn-primary me-2" 
+                            onclick="startCamera()"
+                        >
+                            <i class="bi bi-camera-video"></i> Start Camera
+                        </button>
+
+                        <button 
+                            type="button" 
+                            class="btn btn-success" 
+                            onclick="capture()" 
+                            disabled 
+                            id="captureBtn"
+                        >
+                            <i class="bi bi-camera"></i> Capture Face
+                        </button>
+
+                    </div>
+
+                    <div class="camera-box">
+                        <video 
+                            id="video" 
+                            width="320" 
+                            height="240" 
+                            style="display:none;"
+                        ></video>
+                    </div>
+
+                </div>
+
+                <!-- Hidden Canvas -->
+                <canvas 
+                    id="canvas" 
+                    width="320" 
+                    height="240" 
+                    style="display:none;"
+                ></canvas>
+
+                <input 
+                    type="hidden" 
+                    name="captured_image" 
+                    id="captured_image"
+                >
+
+                <hr>
+
+                <!-- Buttons -->
+                <div class="d-flex gap-2">
+
+                    <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">
+                        <i class="bi"></i> Back
+                    </a>
+
+                    <button type="submit" class="btn btn-dark">
+                        <i class="bi bi-save"></i> Save Student
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+let videoStream = null;
+const video = document.getElementById('video');
+const captureBtn = document.getElementById('captureBtn');
+
+function startCamera() {
+
+    navigator.mediaDevices.getUserMedia({ video: true })
+    .then(stream => {
+
+        videoStream = stream;
+        video.srcObject = stream;
+        video.style.display = "block";
+        video.play();
+
+        captureBtn.disabled = false;
+
+    })
+    .catch(err => {
+        alert("Camera access denied or unavailable");
+    });
+
+}
+
+function capture() {
+
+    const canvas = document.getElementById('canvas');
+    const context = canvas.getContext('2d');
+
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    document.getElementById('captured_image').value =
+        canvas.toDataURL('image/png');
+
+    videoStream.getTracks().forEach(track => track.stop());
+
+    video.style.display = "none";
+
+    alert("Face captured successfully!");
+
+}
+
+/* SELECT2 SEARCHABLE DROPDOWN */
+
+$(document).ready(function() {
+
+    $('select').select2({
+        placeholder: "Select Programme",
+        allowClear: true,
+        width: '100%'
+    });
+
+});
+
+</script>
+
+{% endblock %}

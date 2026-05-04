@@ -1,0 +1,126 @@
+{% extends 'attendance/base.html' %}
+
+{% block content %}
+
+<div class="container-fluid admin-dashboard">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <div class="col-md-2 sidebar p-4">
+
+            <h4 class="mb-4 text-white fw-bold">Admin Panel</h4>
+
+            <a href="{% url 'add_student' %}">
+                <i class="bi bi-person-plus"></i> Register Student
+            </a>
+
+            <a href="{% url 'students_programmes' %}">
+                <i class="bi bi-people"></i> Students
+            </a>
+
+            <hr class="text-light">
+
+            <a href="{% url 'view_programmes' %}">
+                <i class="bi bi-journal"></i> Programmes
+            </a>
+
+            <a href="{% url 'add_course' %}">
+                <i class="bi bi-book"></i> Add Unit
+            </a>
+
+            <hr class="text-light">
+
+            <a href="{% url 'view_lecturers' %}">
+                <i class="bi bi-person-badge"></i> Lecturers
+            </a>
+
+            <a href="{% url 'add_lecturer' %}">
+                <i class="bi bi-person-workspace"></i> Add Lecturer
+            </a>
+
+            <hr class="text-light">
+
+            <a href="{% url 'attendance_reports' %}">
+                <i class="bi bi-bar-chart"></i> Reports
+            </a>
+
+            <hr class="text-light">
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="btn btn-danger w-100 mt-3">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </button>
+            </form>
+
+        </div>
+
+
+        <!-- Main Content -->
+        <div class="col-md-10 p-4 d-flex flex-column">
+
+            <!-- HEADER -->
+            <div class="dashboard-header text-white mb-4 d-flex justify-content-between align-items-center">
+
+                <div>
+                    <h2 class="mb-1">Dashboard</h2>
+                    <small>Manage your system efficiently</small>
+                </div>
+
+                <div class="text-end">
+                    <div class="fw-semibold">Welcome</div>
+                    <small>{{ request.user.username }}</small>
+                </div>
+
+            </div>
+
+
+            <!-- Cards -->
+            <div class="row g-4">
+
+                <div class="col-md-3">
+                    <div class="card dashboard-card dashboard-card-blue p-4">
+                        <h5><i class="bi bi-people"></i> Students</h5>
+                        <p>Registered students</p>
+                        <a href="{% url 'students_programmes' %}" class="btn btn-light btn-sm">View</a>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card dashboard-card dashboard-card-green p-4">
+                        <h5><i class="bi bi-book"></i> Programmes</h5>
+                        <p>Available programmes</p>
+                        <a href="{% url 'view_programmes' %}" class="btn btn-light btn-sm">View</a>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card dashboard-card dashboard-card-orange p-4">
+                        <h5><i class="bi bi-person-badge"></i> Lecturers</h5>
+                        <p>Lecturer accounts</p>
+                        <a href="{% url 'view_lecturers' %}" class="btn btn-light btn-sm">View</a>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card dashboard-card dashboard-card-red p-4">
+                        <h5><i class="bi bi-bar-chart"></i> Reports</h5>
+                        <p>Attendance reports</p>
+                        <a href="{% url 'attendance_reports' %}" class="btn btn-light btn-sm">View</a>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <div class="dashboard-footer mt-auto text-center mt-5">
+                <small>Smart Attendance System © 2026</small>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

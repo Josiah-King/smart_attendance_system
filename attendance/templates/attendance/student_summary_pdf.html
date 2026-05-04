@@ -1,0 +1,29 @@
+<h2>Student Attendance Summary</h2>
+
+<p><strong>Course:</strong> {{ course.code }} - {{ course.name }}</p>
+
+<p><strong>Total Sessions:</strong> {{ total_sessions }}</p>
+
+<hr>
+
+<table border="1" cellpadding="8" cellspacing="0" width="100%">
+
+<tr>
+    <th>Student Name</th>
+    <th>Sessions Attended</th>
+    <th>Total Sessions</th>
+    <th>Attendance Percentage</th>
+</tr>
+
+{% for record in student_summary %}
+
+<tr>
+    <td>{{ record.student.name }}</td>
+    <td>{{ record.attended }}</td>
+    <td>{{ record.total }}</td>
+    <td>{{ record.percentage }}%</td>
+</tr>
+
+{% endfor %}
+
+</table>

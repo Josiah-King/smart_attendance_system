@@ -1,0 +1,61 @@
+{% extends 'attendance/base.html' %}
+
+{% block content %}
+
+<div class="container p-5">
+
+<!-- Header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<h2>{{ programme.name }} Attendance Report</h2>
+
+<a href="{% url 'attendance_reports' %}" class="btn btn-secondary">
+Back to Programmes
+</a>
+
+</div>
+
+
+<table class="table table-bordered">
+
+<tr>
+<th>Course Code</th>
+<th>Course Name</th>
+<th>Lecturer</th>
+<th>Sessions/clases</th>
+<th>Average Attendance</th>
+<th>See Report</th>
+</tr>
+
+{% for report in course_reports %}
+
+<tr>
+
+<td>{{ report.course.code }}</td>
+
+<td>{{ report.course.name }}</td>
+
+<td>{{ report.course.lecturer }}</td>
+
+<td>{{ report.sessions }}</td>
+
+<td>{{ report.attendance_rate }}%</td>
+
+<td>
+
+<a href="{% url 'course_report' report.course.id %}" class="btn btn-success btn-sm">
+Full Report
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}
+

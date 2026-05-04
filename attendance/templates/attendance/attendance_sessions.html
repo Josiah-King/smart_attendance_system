@@ -1,0 +1,27 @@
+{% extends 'attendance/base.html' %}
+
+{% block content %}
+
+<h2>Attendance Sessions</h2>
+
+<table border="1" cellpadding="10">
+
+<tr>
+    <th>Course</th>
+    <th>Date</th>
+    <th>Time</th>
+</tr>
+
+{% for session in sessions %}
+
+<tr>
+    <td>{{ session.course.code }} - {{ session.course.name }}</td>
+    <td>{{ session.date }}</td>
+    <td>{{ session.start_time }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

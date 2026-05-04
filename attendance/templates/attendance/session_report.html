@@ -1,0 +1,91 @@
+{% extends 'attendance/base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start mb-4 gap-3">
+        <div>
+            <h2 class="mb-1">Session Attendance Report</h2>
+            <p class="text-muted mb-0"><strong>Course:</strong> {{ session.course.code }} — {{ session.course.name }}</p>
+            <p class="text-muted mb-0"><strong>Date:</strong> {{ session.date }}</p>
+            <p class="text-muted mb-0"><strong>Start Time:</strong> {{ session.start_time }}</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'session_report_pdf' session.id %}" class="btn btn-outline-primary align-self-start">
+                <i class="bi bi-file-earmark-pdf me-1"></i> Download PDF
+            </a>
+            <a href="{% url 'course_report' session.course.id %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left-circle me-1"></i> Back
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-md-4">
+            <div class="card report-card h-100">
+                <div class="card-body">
+                    <h6 class="card-title">Total Students</h6>
+                    <div class="display-6 fw-bold">{{ total_students }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-md-4">
+            <div class="card report-card h-100">
+                <div class="card-body">
+                    <h6 class="card-title">Present</h6>
+                    <div class="display-6 fw-bold text-success">{{ present_count }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-md-4">
+            <div class="card report-card h-100">
+                <div class="card-body">
+                    <h6 class="card-title">Absent</h6>
+                    <div class="display-6 fw-bold text-danger">{{ absent_count }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card report-card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-title mb-0">Attendance Log</h5>
+                <!--<span class="badge bg-secondary">{{ report_data|length }} records</span>-->
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Status</th>
+                            <th>Time Marked</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in report_data %}
+                        <tr>
+                            <td>{{ record.student.name }}</td>
+                            <td>
+                                <span class="badge {% if record.status == 'Present' %}bg-success{% else %}bg-danger{% endif %}">
+                                    {{ record.status }}
+                                </span>
+                            </td>
+                            <td>{{ record.time|default:'-' }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" class="text-center text-muted py-4">
+                                No attendance records for this session.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

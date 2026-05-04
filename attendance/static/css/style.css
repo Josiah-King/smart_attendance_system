@@ -1,0 +1,247 @@
+/* ===============================
+   GENERAL PAGE STYLING
+================================ */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f6f9;
+}
+
+/* ===============================
+   FORM CARD (Add Student Page)
+================================ */
+
+.form-card {
+    max-width: 900px;
+    margin: auto;
+    border-radius: 12px;
+}
+
+/* ===============================
+   CAMERA SECTION
+================================ */
+
+.camera-section {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* ===============================
+   CAMERA PREVIEW BOX
+================================ */
+
+.camera-box {
+    border: 2px dashed #ced4da;
+    padding: 10px;
+    display: inline-block;
+    border-radius: 10px;
+    background: white;
+}
+
+/* ===============================
+   FORM INPUT FIELDS
+================================ */
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+}
+
+/* ===============================
+   BUTTON STYLING
+================================ */
+
+button {
+    border-radius: 6px;
+}
+
+/* ===============================
+   TABLE CARD
+================================ */
+
+.table-card {
+    border-radius: 12px;
+}
+
+
+/* ===============================
+   GLOBAL TABLE STYLING
+================================ */
+
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+
+/* Table hover effect */
+
+.table-hover tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+
+/* ===============================
+   STUDENT PHOTO
+================================ */
+
+.student-photo {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ===============================
+   TABLE CARD
+================================ */
+.table-card {
+    border-radius: 12px;
+}
+
+/* ===============================
+   GLOBAL TABLE STYLING
+================================ */
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+.table-dark th {
+    background-color: #1e293b;
+    color: #fff;
+}
+
+/* Buttons in tables */
+.table .btn-sm {
+    font-size: 0.85rem;
+}
+
+/* Back/Add buttons spacing */
+.d-flex .btn {
+    margin-left: 10px;
+}
+
+/* Form paragraph spacing */
+form p {
+    margin-bottom: 18px;
+}
+
+/* Labels */
+form label {
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+/* Inputs */
+form input,
+form select {
+    width: 100%;
+}
+
+
+/* ===============================
+   ADMIN DASHBOARD BACKGROUND
+================================ */
+
+.admin-dashboard {
+    background: linear-gradient(to right, #f8fafc, #eef2ff);
+    min-height: 100vh;
+}
+
+/* ===============================
+   SIDEBAR ENHANCEMENT
+================================ */
+
+.sidebar {
+    box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+}
+
+.sidebar a {
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.sidebar a:hover {
+    transform: translateX(5px);
+}
+
+/* ===============================
+   DASHBOARD HEADER
+================================ */
+
+.dashboard-header {
+    border-radius: 16px;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    padding: 20px;
+}
+
+/* ===============================
+   DASHBOARD CARDS
+================================ */
+
+.dashboard-card {
+    border-radius: 16px;
+    color: white;
+    border: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* Card Colors */
+
+.dashboard-card-blue {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+.dashboard-card-green {
+    background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.dashboard-card-orange {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.dashboard-card-red {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+/* ===============================
+   BUTTON INSIDE CARDS
+================================ */
+
+.dashboard-card .btn {
+    background: white;
+    color: #111;
+    border: none;
+}
+
+.dashboard-card .btn:hover {
+    background: #2878c7;
+    color: #111;
+}
+
+/* ===============================
+   FOOTER
+================================ */
+
+.dashboard-footer .row {
+    min-height: 100vh;
+    color: #086bf5;
+    margin-top: auto;
+    padding: 15px 0;
+}

@@ -1,0 +1,119 @@
+{% extends 'attendance/base.html' %}
+
+{% block content %}
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <div class="col-md-2 sidebar p-4">
+
+            <h4 class="mb-4">Admin Panel</h4>
+
+            <a href="{% url 'add_student' %}">Register Student</a>
+            <a href="{% url 'students_programmes' %}">Students</a>
+
+            <hr>
+
+            <a href="{% url 'view_programmes' %}">Programmes</a>
+            <a href="{% url 'add_course' %}">Add Unit</a>
+
+            <hr>
+
+            <a href="{% url 'view_lecturers' %}">Lecturers</a>
+            <a href="{% url 'add_lecturer' %}">Add Lecturer</a>
+
+            <hr>
+
+            <a href="{% url 'attendance_reports' %}">
+                <strong>Reports</strong>
+            </a>
+
+        </div> 
+
+
+        <!-- Main Content -->
+        <div class="col-md-10 p-5">
+
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h2>Attendance Reports</h2>
+
+                <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+
+            <p>Select a programme to view attendance reports.</p>
+
+
+            <!-- Search Bar -->
+            <input
+                type="text"
+                id="programmeSearch"
+                class="form-control mb-4"
+                placeholder="Search programme by name or code..."
+            >
+
+
+            <table class="table table-bordered" id="programmeTable">
+
+                <tr>
+                    <th>Programme Code</th>
+                    <th>Programme Name</th>
+                    <th>View reports</th>
+                </tr>
+
+                {% for programme in programmes %}
+
+                <tr>
+
+                    <td>{{ programme.code }}</td>
+
+                    <td>{{ programme.name }}</td>
+
+                    <td>
+                        <a href="{% url 'programme_report' programme.id %}" class="btn btn-primary btn-sm">
+                            View Report
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Search Script -->
+<script>
+
+document.getElementById("programmeSearch").addEventListener("keyup", function() {
+
+    let filter = this.value.toLowerCase();
+
+    let rows = document.querySelectorAll("#programmeTable tr");
+
+    rows.forEach((row, index) => {
+
+        if(index === 0) return; // skip table header
+
+        let text = row.innerText.toLowerCase();
+
+        row.style.display = text.includes(filter) ? "" : "none";
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

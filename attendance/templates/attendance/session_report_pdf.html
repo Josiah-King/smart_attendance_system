@@ -1,0 +1,27 @@
+<h2>Session Attendance Report</h2>
+
+<p><strong>Course:</strong> {{ session.course.code }} - {{ session.course.name }}</p>
+<p><strong>Date:</strong> {{ session.date }}</p>
+<p><strong>Start Time:</strong> {{ session.start_time }}</p>
+
+<hr>
+
+<table border="1" cellpadding="8" cellspacing="0" width="100%">
+
+<tr>
+    <th>Student Name</th>
+    <th>Status</th>
+    <th>Time Marked</th>
+</tr>
+
+{% for record in records %}
+
+<tr>
+    <td>{{ record.student.name }}</td>
+    <td>{{ record.status }}</td>
+    <td>{{ record.time }}</td>
+</tr>
+
+{% endfor %}
+
+</table>

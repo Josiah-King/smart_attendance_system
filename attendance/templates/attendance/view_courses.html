@@ -1,0 +1,40 @@
+{% extends 'attendance/base.html' %}
+
+{% block content %}
+
+<h3>Registered Courses</h3>
+
+{% if courses %}
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Lecturer</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for course in courses %}
+    <tr>
+        <td>{{ course.code }}</td>
+        <td>{{ course.name }}</td>
+        <td>
+            {% if course.lecturer %}
+                {{ course.lecturer.user.username }}
+            {% else %}
+                Not Assigned
+            {% endif %}
+        </td>
+        <td>
+            <a href="{% url 'delete_course' course.id %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No courses added yet.</p>
+{% endif %}
+
+<br>
+<a href="{% url 'admin_dashboard' %}">⬅ Back to Dashboard</a>
+
+{% endblock %}

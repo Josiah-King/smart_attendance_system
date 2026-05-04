@@ -1,0 +1,93 @@
+{% extends 'attendance/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h3 class="fw-bold">
+            <i class="bi bi-book text-primary"></i> Add Unit
+        </h3>
+
+        <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">
+            <i class=" "></i> Back to Dashboard
+        </a>
+
+    </div>
+
+
+    <div class="card shadow-lg border-0" style="max-width:650px;">
+
+        <!-- Card Header -->
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-journal-plus"></i> Unit Details
+            </h5>
+        </div>
+
+
+        <div class="card-body p-4">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Unit Code</label>
+                    {{ form.code }}
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Unit Name</label>
+                    {{ form.name }}
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Unit's Programme</label>
+                    {{ form.programme }}
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Lecturer</label>
+                    {{ form.lecturer }}
+                </div>
+
+                <div class="mt-4">
+
+                    <button type="submit" class="btn btn-success px-4">
+                        <i class="bi bi-check-circle"></i> Add Unit
+                    </button>
+
+                    <a href="{% url 'admin_dashboard' %}" class="btn btn-light border ms-2">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+$(document).ready(function() {
+
+    $("#id_programme").select2({
+        placeholder: "Select a programme",
+        width: "100%"
+    });
+
+    $("#id_lecturer").select2({
+        placeholder: "Select a lecturer",
+        width: "100%"
+    });
+
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,258 @@
+{% extends 'attendance/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container py-5 attendance-page">
+    <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
+        <div>
+            <h2 class="mb-1">Attendance Session</h2>
+            <p class="text-muted mb-0">
+                <strong>{{ course.code }}</strong> — {{ course.name }}
+            </p>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button id="startBtn" class="btn btn-primary btn-md" onclick="startCamera()">
+                <i class="bi bi-play-circle"></i> Start Attendance
+            </button>
+            <button id="stopBtn" class="btn btn-outline-danger btn-md" onclick="stopAttendance()" style="display:none;">
+                <i class="bi bi-stop-circle"></i> Stop
+            </button>
+            <a href="{% url 'lecturer_dashboard' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left-circle me-1"></i> Back
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card attendance-card">
+                <div class="card-body">
+                    <h5 class="card-title">Live Camera Feed</h5>
+                    <div class="video-wrapper mb-3">
+                        <video id="video" autoplay muted playsinline></video>
+                        <div class="video-overlay">
+                            <!--<div class="overlay-content">
+                                <i class="bi bi-camera-video fs-1"></i>
+                                <p class="mb-0">Camera is inactive</p>
+                            </div>-->
+                        </div>
+                    </div>
+
+                    <div id="result" class="alert alert-info d-none" role="alert"></div>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge bg-primary">Session active</span>
+                        <span class="badge bg-secondary" id="attendanceCount">0 students marked</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card attendance-card">
+                <div class="card-body">
+                    <h5 class="card-title">Last Recognized Student</h5>
+
+                    <div class="text-center">
+                        <img id="studentPhoto" class="rounded-circle student-photo mb-3" src="" alt="Student photo" />
+                        <h4 id="studentName" class="mb-1"></h4>
+                        <p id="studentStatus" class="mb-1 fw-semibold"></p>
+                        <p id="studentTime" class="text-muted mb-0"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card attendance-card mt-4">
+        <div class="card-body">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h5 class="card-title mb-0">Attendance Log</h5>
+                <button id="clearLog" class="btn btn-sm btn-outline-secondary">Clear Log</button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" id="attendanceTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Name</th>
+                            <th>Status</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<audio id="successSound">
+    <source src="{% static 'attendance/sounds/success.mp3' %}" type="audio/mpeg">
+</audio>
+
+<script>
+const video = document.getElementById('video');
+const resultDiv = document.getElementById('result');
+const startBtn = document.getElementById('startBtn');
+const stopBtn = document.getElementById('stopBtn');
+const attendanceCount = document.getElementById('attendanceCount');
+const clearLogBtn = document.getElementById('clearLog');
+
+let stream = null;
+let captureInterval = null;
+let processing = false;
+let markedStudents = new Set();
+
+function getCurrentTime() {
+    const now = new Date();
+    const hours = now.getHours().toString().padStart(2, '0');
+    const minutes = now.getMinutes().toString().padStart(2, '0');
+    const seconds = now.getSeconds().toString().padStart(2, '0');
+    return `${hours}:${minutes}:${seconds}`;
+}
+
+function updateAttendanceCount() {
+    attendanceCount.textContent = `${markedStudents.size} students marked`;
+}
+
+function showResult(message, type = 'info') {
+    resultDiv.className = `alert alert-${type}`;
+    resultDiv.textContent = message;
+    resultDiv.classList.remove('d-none');
+}
+
+function hideResult() {
+    resultDiv.classList.add('d-none');
+}
+
+function startCamera() {
+    startBtn.disabled = true;
+    stopBtn.style.display = 'inline-block';
+
+    navigator.mediaDevices.getUserMedia({ video: true })
+        .then(s => {
+            stream = s;
+            video.srcObject = stream;
+            hideResult();
+
+            captureInterval = setInterval(captureFrame, 2000);
+        })
+        .catch(() => {
+            startBtn.disabled = false;
+            showResult('Unable to access camera. Please check permissions.', 'danger');
+        });
+}
+
+function captureFrame() {
+    if (processing) return;
+    processing = true;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(video, 0, 0);
+
+    const imageData = canvas.toDataURL('image/jpeg');
+
+    fetch('{% url "recognize_face" %}', {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': '{{ csrf_token }}',
+            'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: 'image=' + encodeURIComponent(imageData)
+    })
+        .then(res => res.json())
+        .then(data => {
+            processing = false;
+
+            if (data.status !== 'recognized') {
+                return;
+            }
+
+            const photo = document.getElementById('studentPhoto');
+            const name = document.getElementById('studentName');
+            const status = document.getElementById('studentStatus');
+            const time = document.getElementById('studentTime');
+
+            const currentTime = getCurrentTime();
+
+            photo.src = data.photo || '';
+            photo.style.display = 'block';
+
+            name.textContent = data.name;
+
+            if (data.already_marked) {
+                status.textContent = 'Status: Already Marked';
+                status.className = 'mb-1 fw-semibold text-warning';
+            } else {
+                status.textContent = 'Status: Present';
+                status.className = 'mb-1 fw-semibold text-success';
+                document.getElementById('successSound').play();
+            }
+
+            time.textContent = `Time: ${currentTime}`;
+
+            if (!markedStudents.has(data.name)) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${data.name}</td>
+                    <td>${data.already_marked ? 'Already Marked' : 'Present'}</td>
+                    <td>${currentTime}</td>
+                `;
+
+                document.getElementById('attendanceBody').appendChild(row);
+                markedStudents.add(data.name);
+                updateAttendanceCount();
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            processing = false;
+            showResult('Student not recognized.', 'danger');
+        });
+}
+
+function stopAttendance() {
+    if (captureInterval) {
+        clearInterval(captureInterval);
+    }
+
+    if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+    }
+
+    video.srcObject = null;
+    stopBtn.style.display = 'none';
+    startBtn.disabled = false;
+    showResult('Attendance session stopped.', 'secondary');
+}
+
+clearLogBtn.addEventListener('click', () => {
+    document.getElementById('attendanceBody').innerHTML = '';
+    markedStudents.clear();
+    updateAttendanceCount();
+});
+</script>
+
+{% endblock %}
+
+    document.getElementById('stopBtn').style.display = "none";
+    startBtn.style.display = "inline-block";
+
+    resultDiv.innerHTML += `
+        <p style="color:blue;">
+        Attendance session stopped
+        </p>
+    `;
+}
+
+</script>
+
+</body>
+</html>
